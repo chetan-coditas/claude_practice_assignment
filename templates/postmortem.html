@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Postmortem: {{ incident['title'] }}{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('incident_detail', incident_id=incident['id']) }}">&larr; Back to incident</a></p>
+
+  <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+    <h2 class="section-title">Postmortem</h2>
+    <a class="btn" href="{{ url_for('postmortem', incident_id=incident['id'], download=1) }}">Download .md</a>
+  </div>
+
+  <div class="card">
+    <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: 'SF Mono', Menlo, monospace; font-size: 0.85rem; margin:0;">{{ markdown }}</pre>
+  </div>
+{% endblock %}
