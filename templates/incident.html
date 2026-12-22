@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}{{ incident['title'] }} — Incident Command Board{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('index') }}">&larr; All incidents</a></p>
+
+  <div class="card">
+    <div style="display:flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+      <h2 style="margin:0;">{{ incident['title'] }}</h2>
+      <div>
+        <span class="sev sev-{{ incident['severity'] }}">{{ incident['severity'] }}</span>
+        <span class="status status-{{ incident['status'] }}">{{ incident['status'] }}</span>
+      </div>
+    </div>
+    {% if incident['description'] %}
+      <p class="muted" style="margin-top:0.5rem;">{{ incident['description'] }}</p>
+    {% endif %}
+    <p class="muted" style="margin-bottom:0;">
+      Started {{ incident['started_at'] }}{% if incident['resolved_at'] %} · Resolved {{ incident['resolved_at'] }}{% endif %}
+    </p>
+
+    <form method="post" action="{{ url_for('change_status', incident_id=incident['id']) }}" style="margin-top: 0.75rem;">
+      <label for="status" style="display:inline; margin:0;">Status:</label>
+      <select id="status" name="status" style="width:auto; display:inline-block; margin-left:0.4rem;">
+        {% for s in statuses %}
+          <option value="{{ s }}" {% if incident['status'] == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Update status</button>
+    </form>
+
+    {% if incident['status'] == 'Resolved' %}
+      <p style="margin-top:0.75rem;">
+        <a class="btn" href="{{ url_for('postmortem', incident_id=incident['id']) }}">View postmortem</a>
+      </p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Responders</h3>
+    {% if responders %}
+      <ul class="plain">
+        {% for r in responders %}
+          <li>{{ r['name'] }} — <span class="muted">{{ r['role'] or 'Responder' }}</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No responders added yet.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('add_responder', incident_id=incident['id']) }}">
+      <label for="r-name">Name</label>
+      <input type="text" id="r-name" name="name" required>
+      <label for="r-role">Role</label>
+      <input type="text" id="r-role" name="role" placeholder="e.g. Incident Commander">
+      <button type="submit">Add responder</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Action items</h3>
+    {% if action_items %}
+      <ul class="plain">
+        {% for item in action_items %}
+          <li style="display:flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span {% if item['status'] == 'Done' %}style="text-decoration: line-through; color:#999;"{% endif %}>
+                {{ item['description'] }}
+              </span>
+              {% if item['owner'] %}<span class="muted"> — {{ item['owner'] }}</span>{% endif %}
+              <span class="status {% if item['status'] == 'Done' %}status-Resolved{% endif %}">{{ item['status'] }}</span>
+            </div>
+            {% if item['status'] == 'Open' %}
+              <form class="inline" method="post" action="{{ url_for('complete_action_item', incident_id=incident['id'], item_id=item['id']) }}">
+                <button type="submit" class="secondary">Mark done</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No action items yet.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('add_action_item', incident_id=incident['id']) }}">
+      <label for="a-description">Description</label>
+      <input type="text" id="a-description" name="description" required>
+      <label for="a-owner">Owner</label>
+      <input type="text" id="a-owner" name="owner" placeholder="e.g. Jane">
+      <button type="submit">Add action item</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Timeline</h3>
+    <form method="post" action="{{ url_for('post_timeline_update', incident_id=incident['id']) }}">
+      <label for="content">Post an update</label>
+      <textarea id="content" name="content" placeholder="e.g. Rolled back deploy X" required></textarea>
+      <button type="submit">Post update</button>
+    </form>
+
+    {% if timeline %}
+      <ul class="plain" style="margin-top:1rem;">
+        {% for entry in timeline %}
+          <li>
+            <span class="muted">{{ entry['created_at'] }}</span>
+            {% if entry['kind'] == 'status_change' %}
+              <strong>{{ entry['content'] }}</strong>
+            {% else %}
+              {{ entry['content'] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty" style="margin-top:1rem;">No timeline entries yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

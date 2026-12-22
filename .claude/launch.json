@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "incident-board",
+      "runtimeExecutable": "/Users/coditas/Documents/DEV workspace/claude_practice_assignment/.venv/bin/python",
+      "runtimeArgs": ["app.py"],
+      "port": 5000
+    }
+  ]
+}

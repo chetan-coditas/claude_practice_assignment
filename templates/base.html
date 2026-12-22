@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Incident Command Board{% endblock %}</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      max-width: 860px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    a { color: #0b5fff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 0.5rem;
+    }
+    header.topbar h1 { font-size: 1.3rem; margin: 0; }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .sev { font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+    .sev-SEV1 { background: #fde2e2; color: #a40000; }
+    .sev-SEV2 { background: #fdf0d5; color: #9a6400; }
+    .sev-SEV3 { background: #e6f0ff; color: #0b4aa2; }
+    .status { font-size: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: #eee; color: #333; }
+    .status-Resolved { background: #e3f6e8; color: #1a7a38; }
+    form.inline { display: inline; }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; margin-bottom: 0.2rem; font-size: 0.9rem; }
+    input[type=text], textarea, select {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    textarea { min-height: 4.5rem; resize: vertical; }
+    button, input[type=submit] {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    button:hover, input[type=submit]:hover { background: #333; }
+    button.secondary { background: #eee; color: #1a1a1a; }
+    button.secondary:hover { background: #ddd; }
+    a.btn {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    a.btn:hover { background: #333; text-decoration: none; }
+    ul.plain { list-style: none; padding: 0; margin: 0; }
+    ul.plain li { padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+    ul.plain li:last-child { border-bottom: none; }
+    .muted { color: #777; font-size: 0.85rem; }
+    .errors { background: #fde2e2; color: #a40000; border: 1px solid #f5bcbc; border-radius: 4px; padding: 0.6rem 0.9rem; margin-bottom: 1rem; }
+    .section-title { font-size: 1rem; margin: 0 0 0.6rem 0; }
+    .empty { color: #999; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="{{ url_for('index') }}">🚨 Incident Command Board</a></h1>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>
