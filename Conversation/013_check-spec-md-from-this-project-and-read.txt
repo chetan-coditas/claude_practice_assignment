@@ -1,0 +1,24 @@
+Turn 13
+Timestamp: 2026-12-22T10:06:03.527Z
+============================================================
+
+USER:
+Check SPEC.md from this project and read the file, then design a simple data model and pick a decided stack that's fast to build and run on localhost. 
+
+Write it to DESIGN.md
+
+ASSISTANT:
+[used tool: mcp__ccd_turn__update_plan]
+[used tool: Read]
+[used tool: Bash]
+No existing app code yet — this is a fresh design. Now I'll write DESIGN.md with the data model and stack decision.
+[used tool: mcp__ccd_turn__update_plan]
+[used tool: Write]
+[used tool: mcp__ccd_turn__update_plan]
+[used tool: mcp__ccd_turn__wrap_up]
+I read [SPEC.md](SPEC.md) and wrote [DESIGN.md](DESIGN.md) with:
+
+- **Stack**: Flask + SQLite via the stdlib `sqlite3` module (no ORM), server-rendered Jinja2 templates, plain form POSTs — no JS, no extra deps beyond Flask, matching the spec's "single command, no config" goal.
+- **Data model**: 4 tables — `incidents`, `timeline_entries`, `action_items`, `responders`. Status changes and free-text updates share one append-only `timeline_entries` table (via a `kind` column), so the detail page renders a single newest-first feed and status changes are auto-recorded without extra plumbing.
+- **Postmortem export** is computed on read from the four tables, not stored separately.
+- A route sketch and suggested file layout (`app.py`, `db.py`, `schema.sql`, `templates/`) to make implementation straightforward.
