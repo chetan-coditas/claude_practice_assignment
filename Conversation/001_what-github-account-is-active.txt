@@ -1,0 +1,10 @@
+Turn 1
+Timestamp: 2026-12-22T09:03:13.825Z
+============================================================
+
+USER:
+What github account is active
+
+ASSISTANT:
+[used tool: Bash]
+The active GitHub CLI account is **chetan-allhealth** (logged in via SSH, with `repo`/`admin:public_key`/`gist`/`read:org` scopes). There's also a second logged-in account, **chetan-coditas**, which is currently inactive.

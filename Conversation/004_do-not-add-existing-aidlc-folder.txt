@@ -1,0 +1,10 @@
+Turn 4
+Timestamp: 2026-12-22T09:37:14.988Z
+============================================================
+
+USER:
+do not add existing aidlc folder
+
+ASSISTANT:
+[used tool: Bash]
+Noted — I won't stage or add the `aidlc/` folder to git. Since nothing has been committed yet, I'll just make sure it's excluded going forward. Want me to add it (and `.DS_Store`) to a `.gitignore` now, or just keep it in mind for future `git add` commands?
